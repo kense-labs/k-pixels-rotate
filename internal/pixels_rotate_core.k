@@ -1,4 +1,4 @@
-namespace core;
+namespace pixels_rotate_core;
 
 import std;
 

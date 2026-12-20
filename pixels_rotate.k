@@ -1,7 +1,7 @@
 namespace pixels_rotate;
 
 import std;
-import .internal.core;
+import .internal.pixels_rotate_core;
 
 struct RotateSpec {
     width:         i64  = 16,
@@ -33,8 +33,8 @@ fn rotate_about(req: RotateSpec&) -> RotateResult {
     if req.angle_deg < -360 || req.angle_deg > 360 {
         return RotateResult { ok: false, rc: 2, .. };
     }
-    let cm = core::cos_milli(req.angle_deg);
-    let sm = core::sin_milli(req.angle_deg);
+    let cm = pixels_rotate_core::cos_milli(req.angle_deg);
+    let sm = pixels_rotate_core::sin_milli(req.angle_deg);
     let ac = abs(cm);
     let as_v = abs(sm);
     var ow = req.width;
