@@ -19,14 +19,14 @@ struct RotateResult {
     sin_m: i64  = 0,
 }
 
-fn rotate_diagnostic(rc: i64) -> const u8[:] {
+inline fn rotate_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_dimensions"; }
     if rc == 2 { return "angle_out_of_range"; }
     return "unknown_error";
 }
 
-fn rotate_about(req: RotateSpec&) -> RotateResult {
+inline fn rotate_about(req: RotateSpec&) -> RotateResult {
     if req.width <= 0 || req.height <= 0 || req.width > 16384 || req.height > 16384 {
         return RotateResult { ok: false, rc: 1, .. };
     }

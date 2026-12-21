@@ -2,7 +2,7 @@ namespace pixels_rotate_core;
 
 import std;
 
-fn cos_milli(deg: i64) -> i64 {
+inline fn cos_milli(deg: i64) -> i64 {
     var a = deg % 360;
     if a < 0 { a += 360; }
     if a == 0 { return 1000; }
@@ -18,6 +18,6 @@ fn cos_milli(deg: i64) -> i64 {
     return approx;
 }
 
-fn sin_milli(deg: i64) -> i64 {
+inline fn sin_milli(deg: i64) -> i64 {
     return cos_milli(deg - 90);
 }
